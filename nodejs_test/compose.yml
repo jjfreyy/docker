@@ -1,0 +1,31 @@
+services:
+  server:
+    build:
+      context: .
+    ports:
+      - 3000:3000
+    depends_on:
+      - db
+    volumes:
+      - ./src:/usr/app/src
+      - /usr/app/node_modules
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PWD: ${DB_PWD}
+      DB_NAME: ${DB_NAME}
+
+  db:
+    image: mariadb:latest
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PWD}
+    ports:
+      - 3306:3306
+    volumes:
+      - mariadb_data:/var/lib/mariadb
+
+volumes:
+  mariadb_data:
+    name: mariadb_data
