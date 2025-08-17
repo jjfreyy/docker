@@ -7,7 +7,7 @@ Route::get('/get-test/{id}', function(Request $request) {
     $id = $request->route('id');
     $queries = $request->all();
     return response()->json(
-        data: ['id' => $id, 'ss' => ',ass', 'queries' => $queries],
+        data: ['id' => $id, 'queries' => $queries],
         status: 200,
     );
 });

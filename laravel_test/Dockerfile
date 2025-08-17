@@ -1,4 +1,4 @@
-FROM php:8.4-cli
+FROM php:8.4-cli AS builder
 
 # install composer
 COPY --from=composer/composer:latest-bin /composer /usr/local/bin/composer
@@ -16,6 +16,5 @@ WORKDIR ${DIR_ROOT}
 
 EXPOSE 8000 5173
 
-RUN npm install && npm run build
+RUN npm i && npm run build
 CMD ["composer", "run", "dev"]
-# CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]

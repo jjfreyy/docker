@@ -1,7 +1,11 @@
-FROM node:latest
+FROM node:24.6-alpine AS builder
+WORKDIR /usr/app
+COPY package.json package-lock.json ./
+RUN npm i
+COPY . .
+EXPOSE 3000
+
+FROM node:24.6-alpine
 WORKDIR /usr/app
 COPY . .
-RUN npm i
-RUN npm i -g nodemon ts-node
-EXPOSE 3000
 CMD ["npm", "start"]
