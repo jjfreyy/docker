@@ -1,0 +1,16 @@
+{
+  "name": "python_notebook_test",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "docker compose up -d",
+    "stop": "docker compose down",
+    "build": "docker compose up --build -d",
+    "clean": "docker compose down && docker rmi python_notebook_test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": ""
+}

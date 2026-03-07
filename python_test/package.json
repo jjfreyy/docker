@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "When you're ready, start your application by running: `docker compose up --build`.",
   "scripts": {
-    "start": "nodemon -L --watch src -e py --exec \"python src/main.py\"",
-    "dev": "docker compose up",
+    "dev": "nodemon -L --watch src -e py --exec \"python src/main.py\"",
+    "start": "docker compose up -d",
     "stop": "docker compose down",
-    "clean": "docker compose down && docker rmi python_test"
+    "build": "docker compose up --build -d",
+    "clean": "docker compose down && docker rmi python_server"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

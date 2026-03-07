@@ -1,8 +1,9 @@
 services:
   server:
     build: .
-    image: python_test
+    image: python-server
     ports:
       - '3000:3000'
+    command: ${MY_CMD:-npm run dev}
     volumes:
       - ./src:/usr/app/src
